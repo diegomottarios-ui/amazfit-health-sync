@@ -1,0 +1,32 @@
+name: AmazfitHealthSync
+options:
+  bundleIdPrefix: com.diegomotta.amazfit
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  AmazfitHealthSync:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    entitlements:
+      path: AmazfitHealthSync.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+    info:
+      path: Generated-Info.plist
+      properties:
+        NSHealthShareUsageDescription: "Reads nothing, only writes data from your Amazfit strap."
+        NSHealthUpdateUsageDescription: "Logs HRV and estimated body temperature pulled from your Amazfit Helio strap."
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.diegomotta.amazfithealthsync
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGN_IDENTITY: ""
+        DEVELOPMENT_TEAM: ""
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
